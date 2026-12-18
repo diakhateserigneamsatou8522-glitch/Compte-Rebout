@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compte à rebours du scrutin</title>
+<meta name="claude:search" content="Compte à rebours en direct jusqu'à l'ouverture du scrutin étudiant, affiché en jours, heures, minutes et secondes, avec une alarme sonore à activer qui sonne fort à minuit. Grands chiffres blancs et verts sur fond bleu nuit, avec portrait de la candidate et rappel du lien de vote. Une fois le scrutin ouvert, le compteur passe au temps restant avant la clôture.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071b33;--bg2:#0b2f57;--ink:#fff;--soft:#b9d3ee;--acc:#2ecc71}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 80% 0%,#0e4a7a 0%,var(--bg2) 40%,var(--bg) 100%);color:var(--ink);font:17px/1.5 'Source Sans 3',sans-serif;overflow-x:clip}
+h1,h2,.n,.btn{font-family:Montserrat,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1100px;margin:0 auto;padding:28px 18px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;min-height:100vh}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.head img{width:58px;height:58px;background:#fff;border-radius:12px;padding:4px}
+.head p{margin:0;color:var(--soft);font-weight:600}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:900}
+.sub{color:var(--soft);margin:0 0 26px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.box{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 6px 12px;text-align:center}
+.n{display:block;font-size:clamp(40px,8vw,78px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.box:last-child .n{color:var(--acc)}
+.l{display:block;margin-top:8px;color:var(--soft);font-size:15px}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:6px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:8px}
+.pct{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;color:var(--soft);font-size:15px}
+.pct b{font-family:Montserrat;font-weight:900;font-size:28px;color:var(--acc)}
+.when{color:var(--soft);font-size:16px;margin:0}
+.when b{color:#fff}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--acc);color:#06213d;font-weight:800;text-decoration:none;font-size:17px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.alarm{margin-top:22px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:2px dashed rgba(46,204,113,.5);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.alarm[hidden]{display:none}
+.alarm p{margin:0;width:100%;color:var(--soft);font-size:15px}
+.alarm.on{border-style:solid;border-color:var(--acc)}
+button.btn{border:0;cursor:pointer}
+.ghost{min-height:48px;padding:0 18px;border-radius:12px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);font:700 16px Montserrat,sans-serif;cursor:pointer}
+.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.ring{animation:fl .5s steps(2) infinite}
+@keyframes fl{0%{background:#2ecc71}100%{background:#071b33}}
+.cta span{color:var(--soft);font-size:15px}
+figure{margin:0;text-align:center}
+figure img{width:100%;max-width:420px;border-radius:24px;background:linear-gradient(180deg,#0e4a7a,#071b33);border:2px solid rgba(46,204,113,.35)}
+figcaption{margin-top:12px}
+figcaption small{display:block;color:var(--acc);font-family:Montserrat;font-weight:700;font-size:14px}
+figcaption strong{font-family:Montserrat;font-weight:900;font-size:26px}
+figcaption p{margin:4px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);min-height:auto}figure{order:-1}figure img{max-width:220px}.box{padding:12px 2px 10px}.l{font-size:13px}}
+</style>
+<main>
+ <section>
+  <div class="head"><img src="kureel.png" alt="Logo du Kuréel"><p>Kuréel Tazawwudu Suban · UCAK</p></div>
+  <h1 id="title">Ouverture du scrutin dans</h1>
+  <p class="sub" id="sub">Préparez-vous : votre voix compte.</p>
+  <div class="grid">
+   <div class="box"><span class="n" id="d">--</span><span class="l">jours</span></div>
+   <div class="box"><span class="n" id="h">--</span><span class="l">heures</span></div>
+   <div class="box"><span class="n" id="m">--</span><span class="l">minutes</span></div>
+   <div class="box"><span class="n" id="s">--</span><span class="l">secondes</span></div>
+  </div>
+  <div class="pct"><span id="pl">Progression du scrutin</span><b id="pv">0 %</b></div>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="when" id="when">Ouverture : <b>samedi 19 décembre 2026 à 00h00</b> · Clôture : <b>23h59</b> (heure de Dakar)</p>
+  <div class="alarm" id="alarmBox"><button class="btn" id="arm" type="button">🔔 Activer l'alarme de minuit</button><button class="ghost" id="test" type="button">Tester le son</button><button class="ghost" id="stop" type="button" hidden>Arrêter l'alarme</button><p id="ast">Touchez le bouton pour que la page sonne fort à 00h00. Gardez la page ouverte, l'écran allumé et le volume au maximum.</p></div>
+  <div class="cta"><a class="btn" href="https://etudiant.ucak.edu.sn">Accéder à mon espace étudiant</a><span>etudiant.ucak.edu.sn</span></div>
+ </section>
+ <figure><img src="portrait.png" alt="Portrait de Sokhena Khady MBACKE">
+  <figcaption><small>Je vote pour</small><strong>Sokhena Khady MBACKE</strong><p>Écoute · Solidarité · Action</p></figcaption></figure>
+</main>
+<script>
+{
+ const OPEN=Date.parse('2026-12-19T00:00:00Z'), CLOSE=Date.parse('2026-12-19T23:59:00Z');
+ const $=i=>document.getElementById(i), p=x=>String(x).padStart(2,'0');
+ const tick=()=>{
+  const now=Date.now();
+  if(now>=CLOSE){$('title').textContent='Le scrutin est clos';$('sub').textContent='Merci à tous pour votre participation.';for(const k of'dhms')$(k).textContent='00';$('bar').style.width='100%';$('pl').textContent='Temps de vote écoulé';$('pv').textContent='100 %';return}
+  let target=OPEN;
+  if(now>=OPEN){
+   if(!armed) $('alarmBox').hidden=true;
+   target=CLOSE;$('title').textContent='Le scrutin est ouvert : clôture dans';$('sub').textContent='Votez maintenant sur votre espace étudiant.';
+   const pc=Math.min(100,(now-OPEN)/(CLOSE-OPEN)*100);
+   $('pl').textContent='Temps de vote écoulé';$('pv').textContent=pc.toFixed(1).replace('.',',')+' %';$('bar').style.width=pc+'%';
+  } else {$('pl').textContent='Le vote n\'a pas encore commencé';$('pv').textContent='0 %';$('bar').style.width='0%'}
+  let t=Math.max(0,Math.floor((target-now)/1000));
+  $('d').textContent=p(Math.floor(t/86400));t%=86400;$('h').textContent=p(Math.floor(t/3600));t%=3600;$('m').textContent=p(Math.floor(t/60));$('s').textContent=p(t%60);
+ };
+ let ac=null,armed=false,fired=false,stopAt=0,timer=null,lock=null;
+ const ast=$('ast');
+ const blast=(dur)=>{ if(!ac) return; const t0=ac.currentTime, comp=ac.createDynamicsCompressor(), g=ac.createGain(); g.gain.value=1; comp.connect(g); g.connect(ac.destination);
+  for(let i=0;i<dur;i+=1){ for(const [f1,f2,type] of [[650,1300,'square'],[880,1760,'sawtooth']]){ const o=ac.createOscillator(), og=ac.createGain(); o.type=type; o.frequency.setValueAtTime(f1,t0+i); o.frequency.linearRampToValueAtTime(f2,t0+i+.5); o.frequency.linearRampToValueAtTime(f1,t0+i+1); og.gain.setValueAtTime(.5,t0+i); o.connect(og); og.connect(comp); o.start(t0+i); o.stop(t0+i+1);} }
+  return g; };
+ let master=null;
+ const ring=()=>{ fired=true; document.body.classList.add('ring'); $('stop').hidden=false; ast.textContent='📢 Le scrutin est ouvert ! Votez sur etudiant.ucak.edu.sn'; if(ac){ac.resume(); master=blast(60);} if(navigator.vibrate) try{navigator.vibrate([800,300,800,300,800])}catch(e){} timer=setTimeout(stopRing,60000); };
+ const stopRing=()=>{ document.body.classList.remove('ring'); if(master){try{master.gain.value=0}catch(e){}} $('stop').hidden=true; clearTimeout(timer); };
+ const beep=(f)=>{ if(!ac) return; const o=ac.createOscillator(),g=ac.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(.6,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.3); };
+ const getAC=()=>{ if(!ac){ const C=window.AudioContext||window.webkitAudioContext; if(C) ac=new C(); } if(ac) ac.resume(); return ac; };
+ $('arm').addEventListener('click',async()=>{ if(!getAC()){ast.textContent='Ce navigateur ne permet pas le son.';return} armed=true; beep(1046); $('alarmBox').classList.add('on'); $('arm').textContent='✅ Alarme activée pour 00h00'; ast.textContent='Alarme activée. Laissez cette page ouverte au premier plan, écran allumé, volume au maximum.'; try{ lock=await navigator.wakeLock?.request('screen'); }catch(e){} });
+ $('test').addEventListener('click',()=>{ if(!getAC()) return; const g=blast(3); setTimeout(()=>{try{g.gain.value=0}catch(e){}},3000); });
+ $('stop').addEventListener('click',stopRing);
+ document.addEventListener('visibilitychange',async()=>{ if(armed&&document.visibilityState==='visible'){ try{ lock=await navigator.wakeLock?.request('screen'); }catch(e){} ac&&ac.resume(); } });
+ let last=-1;
+ const check=()=>{ const now=Date.now(), left=Math.ceil((OPEN-now)/1000);
+  if(armed&&left<=10&&left>0&&left!==last){ last=left; beep(left<=3?1318:988); }
+  if(armed&&!fired&&now>=OPEN&&now-OPEN<10*60000) ring(); };
+ tick();setInterval(()=>{tick();check()},250);
+}
+</script>
+</body></html>
